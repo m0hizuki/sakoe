@@ -1,7 +1,10 @@
-export default function AdminDashboardPage() {
+import { AdminDashboardClient } from "@/components/AdminDashboardClient";
+import { MobileShell } from "@/components/MobileShell";
+
+export default function AdminPage() {
   return (
-    <main className="p-8">
-      <h1 className="text-2xl font-bold">Dashboard admin</h1>
-    </main>
+    <MobileShell>
+      <AdminDashboardClient />
+    </MobileShell>
   );
 }
