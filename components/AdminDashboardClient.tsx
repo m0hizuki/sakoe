@@ -6,6 +6,9 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import avatarUserImg from "@/image/AvatarUser.png";
 import bayarImg from "@/image/Bayar.webp";
 import cekRiwayatImg from "@/image/CekRiwayat.webp";
+import { AdminTopUpHistory } from "@/components/AdminTopUpHistory";
+import { AdminTransactionHistory } from "@/components/AdminTransactionHistory";
+import { AdminTopUpForm } from "@/components/AdminTopUpForm";
 import { NotchedInput } from "@/components/NotchedInput";
 import { SakoeLogo } from "@/components/SakoeLogo";
 import { searchUserById, type User } from "@/lib/api";
@@ -29,13 +32,36 @@ export function AdminDashboardClient() {
   const [foundUser, setFoundUser] = useState<User | null>(null);
   const [status, setStatus] = useState<SearchStatus>("idle");
   const requestId = useRef(0);
+  const [step, setStep] = useState<"cari" | "nominal">("cari");
 
-  // Proteksi: bukan admin -> kembali ke dashboard user
+  // proteksi
   useEffect(() => {
     if (role !== "checking" && role !== "admin") router.replace("/");
   }, [role, router]);
 
   if (role !== "admin") return null;
+  if (view === "topup" && step === "nominal" && foundUser) {
+  return (
+    <AdminTopUpForm
+      user={foundUser}
+      onBack={() => setStep("cari")}
+      onFinish={() => {
+        setUserId("");
+        setFoundUser(null);
+        setStatus("idle");
+        setStep("cari");
+      }}
+    />
+  );
+}
+
+if (view === "transaksi") {
+  return <AdminTransactionHistory onBack={() => setView("topup")} />;
+}
+
+if (view === "riwayat-topup") {
+  return <AdminTopUpHistory onBack={() => setView("topup")} />;
+}
 
   const handleIdChange = async (value: string) => {
     setUserId(value);
@@ -161,9 +187,7 @@ export function AdminDashboardClient() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => {
-                      // TODO: lanjut ke layar nominal + upload bukti
-                    }}
+                    onClick={() => setStep("nominal")}
                     className="rounded-full border-2 border-[#0B43E6] px-3 py-0.5 text-[11px] font-bold text-[#0B43E6] hover:bg-[#EEF3FF] cursor-pointer"
                   >
                     Konfirmasi
