@@ -23,7 +23,9 @@ export function LoginForm() {
       const prefix = email.split("@")[0]?.trim() || "Username";
       window.localStorage.setItem("sakoe_username", prefix);
     }
-    router.push("/");
+    const isAdmin = email.split("@")[0]?.trim().toLowerCase() === "admin";
+    window.localStorage.setItem("sakoe_role", isAdmin ? "admin" : "user");
+    router.push(isAdmin ? "/admin" : "/");
   };
 
   const openResetDialog = () => {
