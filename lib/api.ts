@@ -28,8 +28,10 @@ const ago = (ms: number) => new Date(Date.now() - ms).toISOString();
 const delay = (ms = 400) => new Promise((r) => setTimeout(r, ms));
 
 const MOCK_USERS: User[] = [
+  { id: "230124021", username: "Penerima", balance: 250000 },
   { id: "2301974021", username: "Pengguna", balance: 17000 },
   { id: "2301974022", username: "Teman1", balance: 50000 },
+  { id: "2301974023", username: "Teman2", balance: 35000 },
 ];
 
 const MOCK_TRANSACTIONS: Record<string, Transaction[]> = {
