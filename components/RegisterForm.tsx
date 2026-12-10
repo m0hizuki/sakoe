@@ -28,8 +28,6 @@ export function RegisterForm() {
     setErrorMsg("");
     setSubmitting(true);
     try {
-      // Backend langsung membalas token, jadi setelah daftar pengguna
-      // otomatis masuk tanpa perlu login lagi.
       const session = await register({
         username: username.trim(),
         email,

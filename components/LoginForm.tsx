@@ -24,8 +24,6 @@ export function LoginForm() {
     setErrorMsg("");
     setSubmitting(true);
     try {
-      // Role (USER / MERCHANT / ADMIN) sekarang ditentukan oleh backend,
-      // bukan lagi ditebak dari tulisan "admin" di email.
       const session = await login(email, password);
       saveSession(session);
       router.push(session.user.role === "ADMIN" ? "/admin" : "/");
